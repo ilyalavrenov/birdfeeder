@@ -12,9 +12,6 @@ const RUNTIME_SHUTDOWN: Duration = Duration::from_secs(1);
 /// Runs the future `main` makes on a multi-threaded runtime with telemetry installed, logs its error if it fails, and
 /// flushes telemetry before returning the exit code.
 pub fn run<F: Future<Output = anyhow::Result<()>>>(name: &'static str, main: impl FnOnce(&telemetry::Telemetry) -> F) -> ExitCode {
-    // OTLP over HTTPS goes through reqwest's rustls, which uses the process's default provider. An error just means
-    // one's already installed.
-    let _ = rustls::crypto::ring::default_provider().install_default();
     let runtime = match tokio::runtime::Builder::new_multi_thread().enable_all().build() {
         Ok(runtime) => runtime,
         Err(err) => {
