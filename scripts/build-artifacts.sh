@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 # renovate: datasource=endoflife-date depName=alpine-linux
 alpine_version=3.25.0
 # renovate: datasource=github-releases depName=opencontainers/runc
-runc_version=v1.5.3
+runc_version=v1.6.0
 bf_init=$(realpath "${1:?birdfeeder-init binary required}")
 bf_http=$(realpath "${2:?test guest binary required}")
 bf_cli=$(realpath "${3:?birdfeeder binary required}")
