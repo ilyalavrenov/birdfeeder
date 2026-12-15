@@ -136,6 +136,39 @@ async fn kills_wait_for_the_process_to_let_go() {
     assert!(exited(pid, b"sleep"));
 }
 
+#[cfg(target_os = "linux")]
+#[test]
+fn a_zombie_with_live_threads_hasnt_exited() {
+    use nix::unistd::{ForkResult, fork};
+
+    // SAFETY: the raw exit ends only the child's main thread.
+    let child = unsafe {
+        match fork().unwrap() {
+            ForkResult::Parent { child } => child,
+            ForkResult::Child => {
+                std::thread::spawn(|| std::thread::sleep(Duration::from_secs(60)));
+                libc::syscall(libc::SYS_exit, 0);
+                unreachable!()
+            }
+        }
+    };
+    let pid = child.as_raw().cast_unsigned();
+    let state = || fs::read_to_string(format!("/proc/{pid}/stat")).unwrap().rsplit_once(") ").unwrap().1.chars().next();
+    let wait_for = |what: &str, ok: &dyn Fn() -> bool| {
+        let deadline = Instant::now() + SOCK_WAIT;
+        while !ok() {
+            assert!(Instant::now() < deadline, "{what}");
+            std::thread::sleep(SOCKET_POLL_INTERVAL);
+        }
+    };
+    wait_for("the main thread never exited", &|| state() == Some('Z'));
+    let early = exited(pid, b"vmm");
+    kill(child, Signal::SIGKILL).unwrap();
+    assert!(!early, "another thread still holds the files");
+    wait_for("the killed process never let go", &|| exited(pid, b"vmm"));
+    nix::sys::wait::waitpid(child, None).unwrap();
+}
+
 #[test]
 fn unlimited_devices_get_no_rate_limiter() {
     assert_eq!(rate_limiter(None, None, DISK_BOOT_BURST_SECS), None);

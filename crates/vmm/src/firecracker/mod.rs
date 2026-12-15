@@ -501,11 +501,14 @@ async fn kill_vmm(pid: u32, marker: &[u8]) -> Result<()> {
 }
 
 /// Whether the process has let go of everything it held, mainly the guest's tap. An exiting process loses its
-/// cmdline before it closes its files, so only a zombie, a gone pid, or a pid reused by something else counts.
+/// cmdline before it closes its files, so only a zombie on its last thread, a gone pid, or a pid reused by
+/// something else counts.
 fn exited(pid: u32, marker: &[u8]) -> bool {
     let Ok(stat) = std::fs::read_to_string(format!("/proc/{pid}/stat")) else { return true };
     // the state comes after the parenthesized command, and the command can have parens in it too
-    if stat.rsplit_once(") ").is_some_and(|(_, rest)| rest.starts_with(['Z', 'X'])) {
+    let mut fields = stat.rsplit_once(") ").map_or("", |(_, rest)| rest).split(' ');
+    let (state, num_threads) = (fields.next(), fields.nth(16));
+    if matches!(state, Some("Z" | "X")) && matches!(num_threads, Some("0" | "1")) {
         return true;
     }
     std::fs::read(format!("/proc/{pid}/cmdline")).is_ok_and(|cmdline| !cmdline.is_empty() && !has_marker(&cmdline, marker))
