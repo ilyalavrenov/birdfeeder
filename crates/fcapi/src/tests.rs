@@ -13,7 +13,7 @@ fn huge_pages_use_firecrackers_names() {
         vcpu_count: 1.try_into().unwrap(),
     };
     assert_eq!(
-        to_value(&config).unwrap(),
+        to_value(config).unwrap(),
         json!({"huge_pages": "2M", "mem_size_mib": 512, "smt": false, "track_dirty_pages": false, "vcpu_count": 1})
     );
 }
