@@ -14,8 +14,11 @@ ignore = [
 allow = ["MIT", "Apache-2.0", "ISC", "BSD-3-Clause", "Unicode-3.0", "CDLA-Permissive-2.0", "Zlib"]
 # the workspace's own crates aren't published.
 private = { ignore = true }
-# reaches only fcapigen, a dev-time generator, through typify; nothing shipped links it.
-exceptions = [{ name = "version-ranges", allow = ["MPL-2.0"] }]
+# these reach only fcapigen, a dev-time generator, through typify; nothing shipped links them.
+exceptions = [
+    { name = "version-ranges", allow = ["MPL-2.0"] },
+    { name = "borrow-or-share", allow = ["MIT-0"] },
+]
 
 [bans]
 # proc-macro crates straddle syn 2 and 3 for now; the duplicate costs build time, not correctness.

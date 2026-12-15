@@ -321,7 +321,7 @@ impl Driver {
                 is_root_device: root,
                 partuuid: None,
                 path_on_host: Some(path),
-                rate_limiter: disk_limits.clone(),
+                rate_limiter: disk_limits,
                 socket: None,
                 topology: None,
             })
@@ -354,7 +354,7 @@ impl Driver {
                 host_dev_name: g.tap.clone(),
                 iface_id: "net1".into(),
                 mtu: None,
-                rx_rate_limiter: net_limits.clone(),
+                rx_rate_limiter: net_limits,
                 tx_rate_limiter: net_limits,
             }),
             ConfigRequest::Vsock(Vsock {

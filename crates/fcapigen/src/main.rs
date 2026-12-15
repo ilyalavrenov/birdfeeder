@@ -39,7 +39,7 @@ fn generate(spec: &str, tag: &str) -> anyhow::Result<String> {
     let root = serde_json::json!({ "definitions": swagger["definitions"] });
     let schema: schemars::schema::RootSchema = serde_json::from_value(root).context("read the definitions as JSON Schema")?;
     let mut settings = typify::TypeSpaceSettings::default();
-    settings.map_typespace_settings(|s| s.with_required_trait(typespace::TypespaceTrait::PartialEq));
+    settings.map_typespace_settings(|s| s.with_required_trait(typify::typespace::TypespaceTrait::PartialEq));
     let mut types = typify::TypeSpace::new(&settings);
     types.add_root_schema(schema).context("generate types")?;
     let file: syn::File = syn::parse2(types.to_stream().context("render the generated types")?).context("parse the generated code")?;
