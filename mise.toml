@@ -14,5 +14,5 @@ cargo-deny = "0.22.0"
 "github:nextest-rs/nextest" = { version = "cargo-nextest-0.9.149", bin = "cargo-nextest" }
 "github:Boshen/cargo-shear" = "v1.14.1"
 # smoke fixtures. the release also ships otelcol-contrib, otelcol-k8s and others; matching picks the core one.
-"github:open-telemetry/opentelemetry-collector-releases" = { version = "0.165.0", os = ["linux"], matching = "otelcol_" }
+"github:open-telemetry/opentelemetry-collector-releases" = { version = "0.167.0", os = ["linux"], matching = "otelcol_" }
 "github:seaweedfs/seaweedfs" = { version = "4.54", os = ["linux"] }
