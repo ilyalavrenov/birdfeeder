@@ -19,7 +19,7 @@ typify = "0.10.0"
 ureq = { version = "3.5.1", default-features = false, features = ["rustls"] }
 
 [dev-dependencies]
-rstest = "0.28.0"
+rstest = "0.29.0"
 
 [lints]
 workspace = true

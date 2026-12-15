@@ -23,5 +23,5 @@ ureq = { version = "3.5.1", default-features = false, features = ["rustls"] }
 workspace = true
 
 [dev-dependencies]
-rstest = "0.28.0"
+rstest = "0.29.0"
 tempfile = "3.27.0"
