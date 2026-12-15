@@ -30,7 +30,7 @@ tonic = { version = "0.14.9", default-features = false, features = ["channel", "
 jiff = { version = "1.0.2", default-features = false, features = ["std"] }
 
 [dev-dependencies]
-rstest = "0.28.0"
+rstest = "0.29.0"
 tokio = { version = "1.54.1", features = ["net", "rt-multi-thread"] }
 tokio-stream = { version = "0.1", features = ["net"] }
 tonic = { version = "0.14.9", default-features = false, features = ["server", "router", "codegen"] }

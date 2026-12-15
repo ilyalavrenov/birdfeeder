@@ -15,7 +15,7 @@ tonic = { version = "0.14.9", default-features = false, features = ["codegen"] }
 tonic-prost = "0.14.9"
 
 [dev-dependencies]
-rstest = "0.28.0"
+rstest = "0.29.0"
 
 [build-dependencies]
 prost = "0.14.4"
