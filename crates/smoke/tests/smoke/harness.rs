@@ -362,11 +362,8 @@ pub async fn listening(addr: &str) -> anyhow::Result<bool> {
 }
 
 // pooled connections would outlive the guest behind an endpoint, and its replacement reuses the host port.
-static HTTP: LazyLock<reqwest::Client> = LazyLock::new(|| {
-    // building with the rest of the workspace gives reqwest rustls with no crypto provider, and a client needs one.
-    let _ = rustls::crypto::ring::default_provider().install_default();
-    reqwest::Client::builder().pool_max_idle_per_host(0).timeout(Duration::from_secs(5)).build().expect("HTTP client")
-});
+static HTTP: LazyLock<reqwest::Client> =
+    LazyLock::new(|| reqwest::Client::builder().pool_max_idle_per_host(0).timeout(Duration::from_secs(5)).build().expect("HTTP client"));
 
 /// Sends a request to the session's `http` endpoint and returns the body of the response, which must have `status`.
 pub async fn guest_request(session: &v1::Session, method: reqwest::Method, path: &str, body: &str, status: u16) -> Vec<u8> {

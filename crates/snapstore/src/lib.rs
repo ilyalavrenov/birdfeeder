@@ -64,7 +64,7 @@ impl Store {
     pub async fn new(config: &Config) -> anyhow::Result<Self> {
         config.validate()?;
         let http = aws_smithy_http_client::Builder::new()
-            .tls_provider(tls::Provider::Rustls(tls::rustls_provider::CryptoMode::Ring))
+            .tls_provider(tls::Provider::Rustls(tls::rustls_provider::CryptoMode::AwsLc))
             .build_https();
         let shared = aws_config::defaults(BehaviorVersion::latest())
             .region(Region::new(config.region.clone()))

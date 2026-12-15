@@ -23,7 +23,7 @@ case "$arch" in
   *) echo 'unsupported host architecture' >&2; exit 1 ;;
 esac
 
-# ring's build script and Rust's linker need gcc and libc6-dev. CI images already have everything,
+# aws-lc's build script and Rust's linker need gcc and libc6-dev. CI images already have everything,
 # so checking first lets us skip apt-get update there.
 packages=(ca-certificates curl nftables iproute2 acl e2fsprogs squashfs-tools gcc libc6-dev)
 if ! status=$(dpkg-query -W -f='${db:Status-Abbrev}\n' "${packages[@]}" 2>/dev/null) || grep -qv '^ii' <<<"$status"; then

@@ -3,8 +3,6 @@ use std::process::ExitCode;
 use birdfeeder::cli;
 
 fn main() -> ExitCode {
-    // registry pulls go through reqwest's rustls, which uses the process-wide default provider.
-    let _ = rustls::crypto::ring::default_provider().install_default();
     let runtime = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
         Ok(r) => r,
         Err(e) => {

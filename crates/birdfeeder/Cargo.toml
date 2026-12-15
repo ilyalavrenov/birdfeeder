@@ -14,10 +14,9 @@ flate2 = "1.1.10"
 futures-util = { version = "0.3", default-features = false }
 hex = "0.4.3"
 http = "1.5.0"
-oci-client = { version = "0.18.0", default-features = false, features = ["rustls-tls-no-provider"] }
+oci-client = { version = "0.18.0", default-features = false, features = ["rustls-tls"] }
 roost-api = { path = "../roost-api" }
 ruzstd = "0.9.1"
-rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 sha2 = "0.11.1"
@@ -26,7 +25,7 @@ tar = "0.4.46"
 tempfile = "3.27.0"
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["fs", "macros", "process", "rt", "signal", "time"] }
-tonic = { version = "0.14.9", default-features = false, features = ["channel", "tls-ring", "tls-native-roots"] }
+tonic = { version = "0.14.9", default-features = false, features = ["channel", "tls-aws-lc", "tls-native-roots"] }
 jiff = { version = "1.0.2", default-features = false, features = ["std"] }
 
 [dev-dependencies]

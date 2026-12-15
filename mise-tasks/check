@@ -15,7 +15,7 @@ step "checking Rust formatting"
 cargo fmt --check
 
 # clippy only sees one target's code. on a Mac we lint for Linux, since that's where the handler's
-# code lives, with zig standing in for the Linux C compiler ring's build script needs.
+# code lives, with zig standing in for the Linux C compiler aws-lc's build script needs.
 step "running clippy"
 target=
 if [[ $(uname -s) == Darwin ]]; then
