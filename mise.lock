@@ -132,14 +132,14 @@ url = "https://github.com/seaweedfs/seaweedfs/releases/download/4.54/linux_amd64
 url_api = "https://api.github.com/repos/seaweedfs/seaweedfs/releases/assets/753645123"
 
 [[tools.lima]]
-version = "2.3.0"
+version = "2.3.1"
 backend = "aqua:lima-vm/lima"
-specifiers = ["2.3.0"]
+specifiers = ["2.3.1"]
 
 [tools.lima."platforms.macos-arm64"]
-checksum = "sha256:b7af444bd8f91d3c307477e562f2cf3bd7595d62b9429185e4fa841563578cfc"
-url = "https://github.com/lima-vm/lima/releases/download/v2.3.0/lima-2.3.0-Darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/lima-vm/lima/releases/assets/717479690"
+checksum = "sha256:79d2b6c357cfd1c4a93ead440d7f545c5b5e159d1c2090c4a2b418cfa4198bc1"
+url = "https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/lima-vm/lima/releases/assets/845974833"
 provenance = "github-attestations"
 
 [[tools.rust]]
