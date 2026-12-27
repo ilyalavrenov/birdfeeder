@@ -186,11 +186,14 @@ fn configures_a_jailed_guest() {
     let drive_limits = json!({"bandwidth": {"one_time_burst": 1_u64 << 30, "refill_time": 1000, "size": 64 << 20}});
     let drive = |id: &str, path: &str, root: bool, read_only: bool| {
         json!({"drive_id": id, "path_on_host": path, "is_root_device": root, "is_read_only": read_only, "rate_limiter": drive_limits,
-            "blk_size": 512, "cache_type": "Unsafe", "discard": false, "io_engine": "Sync"})
+            "blk_size": 512, "cache_type": "Unsafe", "discard": false, "image_format": "Raw", "io_engine": "Sync"})
     };
     let net_limits = json!({"bandwidth": {"refill_time": 1000, "size": 250 << 20}, "ops": {"refill_time": 1000, "size": 250_000}});
     let want = [
-        ("/machine-config", json!({"huge_pages": "2M", "mem_size_mib": 2048, "vcpu_count": 4, "smt": false, "track_dirty_pages": false})),
+        (
+            "/machine-config",
+            json!({"huge_pages": "2M", "mem_size_mib": 2048, "pcie_hotplug_ports": 0, "vcpu_count": 4, "smt": false, "track_dirty_pages": false}),
+        ),
         ("/boot-source", json!({"boot_args": BOOT_ARGS, "kernel_image_path": "/vmlinux"})),
         ("/drives/rootfs", drive("rootfs", "/base.ext4", true, true)),
         ("/drives/scratch", drive("scratch", "/scratch.ext4", false, false)),
@@ -199,7 +202,10 @@ fn configures_a_jailed_guest() {
             json!({"guest_mac": mac, "host_dev_name": "wt0", "iface_id": "net1", "rx_rate_limiter": net_limits, "tx_rate_limiter": net_limits}),
         ),
         ("/vsock", json!({"guest_cid": 3, "uds_path": "/run/v.sock"})),
-        ("/mmds/config", json!({"ipv4_address": "169.254.169.254", "network_interfaces": ["net1"], "version": "V2", "imds_compat": false})),
+        (
+            "/mmds/config",
+            json!({"ipv4_address": "169.254.169.254", "network_interfaces": ["net1"], "version": "V2", "disable_host_get": false, "imds_compat": false}),
+        ),
         ("/mmds", json!({"k": "v"})),
         ("/serial", json!({"rate_limiter": {"one_time_burst": 4 << 20, "refill_time": 1000, "size": 65536}})),
         ("/actions", json!({"action_type": "InstanceStart"})),

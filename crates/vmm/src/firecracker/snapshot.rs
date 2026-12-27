@@ -125,6 +125,7 @@ impl Driver {
         let handler_exit = self.start_handler(inst, boot, src.mode, remote).await?;
         api.send(&SnapshotLoadParams {
             clock_realtime: None,
+            drive_overrides: Vec::new(),
             // deprecated alias for track_dirty_pages. dirty tracking would drop hugetlb down to 4k ept mappings
             enable_diff_snapshots: Some(false),
             huge_pages: None,
@@ -134,6 +135,7 @@ impl Driver {
             }),
             mem_file_path: None,
             network_overrides: Vec::new(),
+            pmem_overrides: Vec::new(),
             resume_vm: Some(true),
             snapshot_path: stage_in_vm(inst, VMSTATE),
             track_dirty_pages: None,
