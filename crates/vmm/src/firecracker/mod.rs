@@ -13,8 +13,9 @@ use std::time::Duration;
 
 use anyhow::{Context, Result, bail, ensure};
 use fcapi::{
-    BootSource, Drive, DriveCacheType, DriveIoEngine, InstanceActionInfo, InstanceActionInfoActionType, MachineConfiguration,
-    MachineConfigurationHugePages, MmdsConfig, MmdsConfigVersion, NetworkInterface, RateLimiter, SerialDevice, TokenBucket, Vsock,
+    BootSource, Drive, DriveCacheType, DriveImageFormat, DriveIoEngine, InstanceActionInfo, InstanceActionInfoActionType,
+    MachineConfiguration, MachineConfigurationHugePages, MmdsConfig, MmdsConfigVersion, NetworkInterface, RateLimiter, SerialDevice,
+    TokenBucket, Vsock,
 };
 use nix::errno::Errno;
 use nix::sys::signal::{Signal, kill};
@@ -316,9 +317,11 @@ impl Driver {
                 discard: false,
                 dmb_size_mib: None,
                 drive_id: id.into(),
+                image_format: DriveImageFormat::Raw,
                 io_engine: DriveIoEngine::Sync,
                 is_read_only: Some(read_only),
                 is_root_device: root,
+                num_queues: None,
                 partuuid: None,
                 path_on_host: Some(path),
                 rate_limiter: disk_limits,
@@ -331,7 +334,9 @@ impl Driver {
             ConfigRequest::Machine(MachineConfiguration {
                 cpu_template: None,
                 huge_pages: if self.cfg.hugepages_2m { MachineConfigurationHugePages::X2m } else { MachineConfigurationHugePages::None },
+                mem_backend: None,
                 mem_size_mib: g.mem_mib.into(),
+                pcie_hotplug_ports: 0,
                 smt: false,
                 track_dirty_pages: false,
                 vcpu_count: g.vcpus.into(),
@@ -364,6 +369,7 @@ impl Driver {
                 vsock_id: None,
             }),
             ConfigRequest::MmdsConfig(MmdsConfig {
+                disable_host_get: false,
                 imds_compat: false,
                 ipv4_address: MMDS_IP.into(),
                 network_interfaces: vec!["net1".into()],

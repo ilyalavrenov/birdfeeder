@@ -7,14 +7,16 @@ fn huge_pages_use_firecrackers_names() {
     let config = MachineConfiguration {
         cpu_template: None,
         huge_pages: MachineConfigurationHugePages::X2m,
+        mem_backend: None,
         mem_size_mib: 512,
+        pcie_hotplug_ports: 0,
         smt: false,
         track_dirty_pages: false,
         vcpu_count: 1.try_into().unwrap(),
     };
     assert_eq!(
         to_value(config).unwrap(),
-        json!({"huge_pages": "2M", "mem_size_mib": 512, "smt": false, "track_dirty_pages": false, "vcpu_count": 1})
+        json!({"huge_pages": "2M", "mem_size_mib": 512, "pcie_hotplug_ports": 0, "smt": false, "track_dirty_pages": false, "vcpu_count": 1})
     );
 }
 
@@ -25,10 +27,12 @@ fn unset_options_are_omitted() {
         mem_backend: Some(MemoryBackend { backend_path: "/run/uffd.sock".into(), backend_type: MemoryBackendBackendType::Uffd }),
         resume_vm: Some(true),
         clock_realtime: None,
+        drive_overrides: Vec::new(),
         enable_diff_snapshots: None,
         huge_pages: None,
         mem_file_path: None,
         network_overrides: Vec::new(),
+        pmem_overrides: Vec::new(),
         track_dirty_pages: None,
         vsock_override: None,
     };
