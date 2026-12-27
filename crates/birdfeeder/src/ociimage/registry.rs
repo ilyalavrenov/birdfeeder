@@ -133,8 +133,8 @@ fn credentials(image: &Reference) -> Result<RegistryAuth> {
 }
 
 /// Loopback registries (local and test ones) get plain HTTP, and so do the ones the caller named. Everything else
-/// gets TLS, private networks too. Credentials go out with every request, and anyone on the path could swap a tag
-/// resolved without TLS.
+/// gets TLS, private networks too. Without it, anyone on the path could ask for a login and get the credentials, or
+/// swap the tag being resolved.
 fn plain_http(resolved: &str, named: &str, insecure: &[String]) -> bool {
     if insecure.iter().any(|r| r == resolved || r == named) {
         return true;
