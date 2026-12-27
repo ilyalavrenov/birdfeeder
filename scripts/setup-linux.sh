@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 # renovate: datasource=github-releases depName=jdx/mise
 mise_version=v2026.12.9
 # renovate: datasource=github-releases depName=firecracker-microvm/firecracker
-firecracker_version=v1.18.0
+firecracker_version=v1.19.0
 arch=$(uname -m)
 case "$arch" in
   aarch64) mise_arch=arm64 ;;
