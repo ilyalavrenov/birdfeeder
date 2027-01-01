@@ -115,21 +115,21 @@ url = "https://github.com/open-telemetry/opentelemetry-collector-releases/releas
 url_api = "https://api.github.com/repos/open-telemetry/opentelemetry-collector-releases/releases/assets/863491870"
 
 [[tools."github:seaweedfs/seaweedfs"]]
-version = "4.59"
+version = "4.60"
 backend = "github:seaweedfs/seaweedfs"
-specifiers = ["4.59"]
+specifiers = ["4.60"]
 
 [tools."github:seaweedfs/seaweedfs"."platforms.linux-arm64"]
-checksum = "sha256:671fec214cf7ffcd92be414524790d726f77676e874d12f7d0f58d504456bf08"
+checksum = "sha256:16be737dd610601ee8a36060b802186782f8753cb7ab0a6db6b3d2a97b4d9bf4"
 checksum_source = "mise-versions"
-url = "https://github.com/seaweedfs/seaweedfs/releases/download/4.59/linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/seaweedfs/seaweedfs/releases/assets/914256066"
+url = "https://github.com/seaweedfs/seaweedfs/releases/download/4.60/linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/seaweedfs/seaweedfs/releases/assets/976450419"
 
 [tools."github:seaweedfs/seaweedfs"."platforms.linux-x64"]
-checksum = "sha256:6d4d63ecde9772b34aea4a23d159179dab050ad5d0163d2718d619c88728d8ab"
+checksum = "sha256:d1c8c636b15d227ef60415f4814586cd534b841b1685215a3ea4a6dc40573650"
 checksum_source = "mise-versions"
-url = "https://github.com/seaweedfs/seaweedfs/releases/download/4.59/linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/seaweedfs/seaweedfs/releases/assets/914246202"
+url = "https://github.com/seaweedfs/seaweedfs/releases/download/4.60/linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/seaweedfs/seaweedfs/releases/assets/976450101"
 
 [[tools.lima]]
 version = "2.3.2"
